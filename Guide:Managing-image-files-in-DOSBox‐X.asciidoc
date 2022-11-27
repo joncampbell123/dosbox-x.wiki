@@ -106,7 +106,7 @@ Supported diskette sizes options:
 |3.5" ED        |2|80|36|2880KB (2.88MB)|`-t fd_2880`
 |===
 
-NOTE: Common PC disk types in bold. The 8-sector formats should be avoided unless your need backward compatibility with DOS 1.x.
+NOTE: Common PC disk types in bold. The 8-sector formats should be avoided unless you need backward compatibility with DOS 1.x.
 The 10-sector disks were used by the DEC Rainbow 100, and should likewise be avoided for compatibility reasons.
 
 === Mounting diskette images
@@ -649,7 +649,7 @@ hdiutil detach /dev/disk6
 == CD-ROM or DVD images
 DOSbox-X supports CD-ROM or DVD image files with the ISO-9660 (or High-Sierra) filesystem in `.ISO`, `.CUE`+`.BIN` or `.MDF` image format.
 
-By default ISO-9660 Level 1 is used, which is limited to traditional DOS 8.3 character filenames.
+By default, ISO-9660 Level 1 is used, which is limited to traditional DOS 8.3 character filenames.
 When emulating DOS version 7.0 or later (or `lfn=true` is set in the DOSBox-X config file), ISO-9660 Level 2 is supported with up to 31 character filenames.
 
 Starting with DOSBox-X 2022.08.0 there is also support for:
@@ -661,7 +661,7 @@ Starting with DOSBox-X 2022.08.0 there is also support for:
 `.ISO` is the easiest format to work with, as long as there is only a single data track on the CD or DVD.
 If the CD or DVD contains multiple tracks, like DATA and AUDIO (aka redbook audio) the use of `.CUE`+`.BIN` or `.MDF` is required.
 
-== Copy protected media
+=== Copy protected media
 DOSBox-X has limited support for copy protected CD-ROMs.
 
 - In DOSBox-X 2022.08.00 the IDE emulation was enhanced such that SafeDisc 1 games should work
@@ -703,10 +703,10 @@ imgmount D: cdrom.iso -o rr=0
 With the integrated DOS that DOSBox-X provides, you do not need to worry about loading a CD-ROM driver and MSCDEX.
 If however, you boot real DOS in DOSBox-X, any mounted CD-ROM images will not be accessible until you load both an IDE CD-ROM driver and MSCDEX.
 
-For a IDE CD-ROM driver we recommend either `OAKCDROM.SYS`, `UIDE.SYS` or `VIDE-CDD.SYS`.
+For an IDE CD-ROM driver we recommend either `OAKCDROM.SYS`, `UIDE.SYS` or `VIDE-CDD.SYS`.
 
 * OAK stands for OEM Adaptation Kit, and this is the IDE CD-ROM driver shipped on the Windows 95, 98 and ME boot disks.
-* link:https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/dos/cdrom/uide/[UIDE.SYS] is available from link:https://www.freedos.org/[FreeDOS].
+* link:https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/dos/cdrom/uide/[UIDE.SYS] is available from link:https://www.freedos.org/[FreeDOS]. Note that this driver is know to have issues in some cases, such as with mixed media (data+audio)
 * You can also use the link:http://vogonsdrivers.com/getfile.php?fileid=1456&menustate=0[Acer VIDE-CDD.SYS] driver which loads faster than OAKCDROM.SYS.
 
 `MSCDEX.EXE` is included with MS-DOS 6.x and included on the Windows 95, 98 or ME boot disks, or you can use the link:http://adoxa.altervista.org/shsucdx/index.html[SHSUCDX.EXE] redirector available from FreeDOS.
@@ -869,7 +869,7 @@ DOSBox-X provides limited support for these images.
 
 * There is no support for creating QCOW2 images in DOSBox-X
 * There is no support for the compression and encryption options
-* Copy-On-Write support needs to be handled manually, outside of DOSBox-X
+* Copy-On-Write support needs to be handled manually, outside DOSBox-X
 * Mounting QCOW2 images always requires the use of a drive number
 
 A QCOW2 image can be created with link:https://www.qemu.org/download/[qemu-img] as such:

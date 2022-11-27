@@ -3,13 +3,11 @@ ifndef::env-github[:suffixappend: .html]
 
 link:Guide%3AMS‐DOS%3Ademoscene%3A1992{suffixappend}[1992] demoscene entry.
 
-Demo description
-----------------
+== Demo description
 
 A vector object show with raytracing art.
 
-Recommended DOSBox-X configuration
-----------------------------------
+== Recommended DOSBox-X configuration
 
 ....
 [dosbox]
@@ -27,8 +25,7 @@ goldplay=true
 goldplay stereo=true
 ....
 
-DSP busy cycle technique
-------------------------
+== DSP busy cycle technique
 
 Crystal Dream does not concern itself with the IRQ of the Sound Blaster,
 in fact, it ignores it. Instead, it uses the timer interrupt to watch
@@ -45,8 +42,8 @@ block constantly and audio playback runs properly anyway.
 
 However, this demo is not able to play music on Sound Blaster 16
 hardware. The reason is that the link:Hardware%3ASound-Blaster%3ADSP-busy-cycle[Sound Blaster 16 DSP busy cycle is
-always running], whether or not
-any audio playback is occuring, so the demo never senses the end of the
+always running], whether
+any audio playback is occurring, so the demo never senses the end of the
 DSP block and never issues any further commands to keep audio playback
 going.
 
@@ -54,7 +51,6 @@ Sound Blaster playback is rendered
 link:Libraries%3AGoldplay[goldplay]-style, using a 1 or 2 byte DMA buffer
 and the timer interrupt.
 
-More information
-----------------
+== More information
 
 http://www.pouet.net/prod.php?which=463[More information (Pouet)]
