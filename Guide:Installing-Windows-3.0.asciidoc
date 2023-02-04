@@ -48,7 +48,8 @@ Some examples:
 
 * link:http://www.sierrahelp.com/Utilities/Emulators/DOSBox/3x_install.html[Windows 3x on DOSBox guide] on sierrahelp.com
 
-This guide does not look to replicate those guides. Instead, this guide will have some install guidance and hints and tips not covered on those pages, or that are specific to DOSBox-X. It is not intended to be a comprehensive guide.
+This guide does not look to replicate those guides.
+Instead, this guide will have some install guidance and hints and tips not covered on those pages, or that are specific to DOSBox-X. It is not intended to be a comprehensive guide.
 
 === Useful links
 
@@ -80,6 +81,8 @@ Examples of such customization, are an OEM specific launcher, OEM specific appli
 
 == DOSBox-X config file
 It is recommended that you create a custom DOSBox-X config file for running Windows 3.0
+
+[source, ini]
 ....
 [sdl]
 autolock=true
@@ -125,6 +128,7 @@ This way there is no need to swap disks during the installation process.
 There are several ways to extract the contents of disk images, such as 7zip on Windows or "Disk Image Mounter" on Linux.
 In this example, DOSBox-X itself is used to mount a disk image, copy its contents into a folder, unmount the disk image and do the next.
 
+[source, console]
 ....
 MOUNT C /home/myuser/winroot
 C:
@@ -145,8 +149,9 @@ Your new INSTALL directory now holds the contents of all 5 disks in this example
 
 === Mounting an installation CD-ROM
 If you have a "Windows 3.0a Multimedia Edition" CD-ROM image, you can simply mount it in DOSBox-X, and run the SETUP program.
+e.g.,
 
-e.g.
+[source, console]
 ....
 IMGMOUNT D win30me.iso
 D:
@@ -174,10 +179,14 @@ e.g., ``C:\users\myuser\win30\INSTALL`` or ``/home/myuser/winroot/INSTALL`` and 
 
 You are now ready to start DOSBox-X from the command-line, using the newly created ``win30.conf``.
 This assumes that the ``dosbox-x`` program is in your path and ``win30.conf`` is in your current directory.
+
+[source, console]
 ....
 dosbox-x -conf win30.conf
 ....
 You now need to mount your new folder as the C: drive in DOSBox-X and start the installation.
+
+[source, console]
 ....
 MOUNT C /home/myuser/winroot
 C:
@@ -195,6 +204,7 @@ Exit to DOS and type EXIT to close DOSBox-X.
 
 Now edit your ``win30.conf`` config file and add the following lines into the [autoexec] section at the end of the file.
 
+[source, shell]
 ....
 @ECHO OFF
 MOUNT C /home/myuser/winroot
@@ -234,6 +244,8 @@ Starting with DOSBox-X 2022.08.0, there is optional support to dynamically conve
 This can be accomplished in one of two ways. Either when you issue the `boot` command, you add the option `-convertfat`. e.g. `boot c: -convertfat`.
 
 Or by setting the following option in your DOSBox-X config file:
+
+[source, ini]
 ....
 [sdl]
 convertdrivefat = true
@@ -266,6 +278,7 @@ Once you have a DOS HDD image, temporarily mount it in DOSBox-X to transfer your
 
 Something like:
 
+[source, console]
 ....
 IMGMOUNT C hdd.img
 MOUNT D .
@@ -277,6 +290,8 @@ EXIT
 Adjust paths in the above example as needed.
 
 Now edit your ``win30.conf`` config file and in the ``[autoexec]`` section at the end, add the following lines:
+
+[source, console]
 ....
 IMGMOUNT C hdd.img
 BOOT C:
@@ -284,11 +299,14 @@ BOOT C:
 
 Now start DOSBox-X with your ``win30.conf`` config file from the command-line:
 
+[source, console]
 ....
 dosbox-x -conf win30.conf
 ....
 
 It should boot to the C: prompt, and you can start the installation process.
+
+[source, console]
 ....
 CD INSTALL
 SETUP
@@ -299,6 +317,7 @@ After the installation is finished, you can install your drivers and add-ons.
 == Starting Windows 3.0 after installation
 After the installation is finished, you can start Windows 3.0 from the command-prompt with the following command:
 
+[source, console]
 ....
 dosbox-x -conf win30.conf
 ....
@@ -322,10 +341,10 @@ Here are the recommended drivers, depending on the video adapter you are emulati
 ** ET3000 using `machine=svga_et3000`
 *** link:http://files.mpoli.fi/hardware/DISPLAY/TSENG/ET3-W31.ZIP[Windows 3.0 and 3.1beta - ET3000 drivers, Jan 15 1992]
 ** ET4000 using `machine=svga_et4000`
-*** link:http://vogonsdrivers.com/getfile.php?fileid=292&menustate=0[Windows 3.0 - ET4000 drivers, Jan 15 1992]
+*** link:https://vogonsdrivers.com/getfile.php?fileid=292&menustate=0[Windows 3.0 - ET4000 drivers, Jan 15 1992]
 * **Paradise Systems**
 ** PVGA1A using `machine=svga_paradise`
-*** link:http://vogonsdrivers.com/getfile.php?fileid=243&menustate=0[Windows 3.0 - PVGA drivers, Dec 19 1990]
+*** link:https://vogonsdrivers.com/getfile.php?fileid=243&menustate=0[Windows 3.0 - PVGA drivers, Dec 19 1990]
 
 == Mouse support
 When running Windows in DOSBox-X the integration is not seamless.
@@ -349,6 +368,8 @@ Unpack the archive, and you will find a Windows 3.0 mouse driver in the `windrv/
 - Continue the setup as normal
 
 In addition, set the following options in your DOSBox-X config file:
+
+[source, ini]
 ....
 [sdl]
 mouse emulation=integration
@@ -368,6 +389,8 @@ There is a 4rd party Windows 3.0 mouse driver link:https://git.javispedro.com/cg
 If you are running Windows 3.0 directly in the DOSBox-X integrated DOS environment, do not load the VBMOUSE.EXE driver. Only install the VBMOUSE.DRV in Windows 3.0.
 
 For scroll wheel support, you will also have to set the following setting in your DOSBox-X config file:
+
+[source, ini]
 ```
 [sdl]
 mouse_wheel_key=0
@@ -441,6 +464,7 @@ For the best print quality, you will want to print to a PostScript printer in Wi
 
 First, set up your DOSBox-X config to print to a file as such:
 
+[source, ini]
 ....
 [dosbox]
 captures=capture
@@ -454,12 +478,14 @@ Next in Windows 3.0, select any PostScript printer such as the "QMS ColorScript 
 When you print, a .prt file in your ``captures=`` directory will be created, which despite the extension, is actually a PostScript file.
 
 On Linux and macOS, PostScript files are natively supported and can be viewed and printed.
-On a Windows host, it is necessary to install a separate PostScript viewer such as link:http://pages.cs.wisc.edu/~ghost/[GSview].
+On a Windows host, it is necessary to install a separate PostScript viewer such as link:https://pages.cs.wisc.edu/~ghost/[GSview].
 
 === Epson emulation
 As an alternative, you can use the integrated Epson printer emulation, but the output quality will be significantly less compared to PostScript.
 
 First, set up your DOSBox-X config to emulate an Epson printer as such:
+
+[source, ini]
 ....
 [parallel]
 parallel1=printer
@@ -487,17 +513,21 @@ First install the game normally in Windows.
 
 You can then start the game from DOS simply by appending the Windows game executable behind the WIN.COM executable as such:
 
+[source, console]
 ....
 WIN \path\to\game.exe
 ....
 
 This will prevent the Windows splash screen being shown and will directly start the game without first going to the Program Manager (progman).
 
-The second step you may want to take, is that when you exit the game, you also exit Windows 3.0. For this you need a 3rd party utility called "link:http://www.shdon.com/software/tools[RUNEXIT.EXE]", and place it in your PATH. Now simply start the game as follows:
+The second step you may want to take, is that when you exit the game, you also exit Windows 3.0. For this you need a 3rd party utility called "link:https://www.shdon.com/software/tools[RUNEXIT.EXE]", and place it in your PATH. Now simply start the game as follows:
+
+[source, console]
 ....
 WIN RUNEXIT \path\to\game.exe
 ....
-Like before it will start the game without the Windows splash screen, but now when you Exit the game it will also Exit Windows. This way you can launch Windows games from a DOS batch file, or from a DOSBox launcher such as link:http://members.quicknet.nl/blankendaalr/dbgl/[DBGL].
+Like before it will start the game without the Windows splash screen, but now when you Exit the game it will also Exit Windows.
+This way you can launch Windows games from a DOS batch file, or from a DOSBox launcher such as link:https://dbgl.org/[DBGL].
 
 == Known limitations
 - When booting a guest OS, such an MS-DOS with Windows 3.0 in DOSBox-X, so-called folder mounts are not supported.

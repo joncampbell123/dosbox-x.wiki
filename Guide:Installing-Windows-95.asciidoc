@@ -29,7 +29,7 @@ If you don't know which Windows 9x version to install, we recommend that you ins
 If you want to stick with Windows 95, we recommend to use **Windows 95 OSR2** or later.
 
 == External links
-* link:http://vogonsdrivers.com/[VOGONS Vintage Driver Library]
+* link:https://vogonsdrivers.com/[VOGONS Vintage Driver Library]
 * link:https://en.wikipedia.org/wiki/Windows_95[Wikipedia: Windows 95]
 * link:https://microsoft.fandom.com/wiki/Windows_95[Fandom: Windows 95]
 * link:https://betawiki.net/wiki/Windows_95[Betawiki: Windows 95]
@@ -41,6 +41,8 @@ There are other guides to installing Windows 95 in DOSBox that may be more or le
 
 == DOSBox-X config file
 You first need to create a DOSBox-X config file.
+
+[source, ini]
 ....
 [sdl]
 autolock=true
@@ -133,13 +135,18 @@ NOTE: Only **Windows 95 OSR2** or later supports FAT32, for older Windows 95 rel
 
 First you need to start DOSBox-X from the command-line, using your newly created ``win95.conf``.
 This assumes that dosbox-x is in your path and ``win95.conf`` is in your current directory.
+
+[source, console]
 ....
 dosbox-x -conf win95.conf
 ....
+
 Then in DOSBox-X you need to create a new harddisk image file with ``IMGMAKE``.
 
 This example uses an 2GB hard disk image with a single FAT16 formatted partition.
 This is the maximum size for FAT16 and supported by all Windows 95 releases.
+
+[source, console]
 ....
 IMGMAKE hdd.img -t hd_2gig -fat 16
 ....
@@ -150,12 +157,15 @@ Larger partition sizes may be possible with 3rd party drivers but are not covere
 
 In later Windows versions, starting with Windows 2000, Microsoft won't let you format a volume bigger than 32GB with FAT32 using its built-in formatting tool, this was presumably to push migrations to NTFS and later exFAT.
 
+[source, console]
 ....
 IMGMAKE hdd.img -t hd_8gig
 ....
 
 Or if you want to create a larger disk, you can create a custom type.
 This is an example of a 16GB (16*1024=16384 MB) disk, which due to its size, will be formatted as FAT32.
+
+[source, console]
 ....
 IMGMAKE hdd.img -t hd -size 16384
 ....
@@ -175,6 +185,7 @@ Getting this image file is outside the scope of this guide.
 This assumes you have already started DOSBox-X with the ``win95.conf`` config file and created your harddisk image.
 
 First mount the harddisk image you created earlier:
+[source, console]
 ....
 IMGMOUNT C hdd.img
 ....
@@ -184,6 +195,7 @@ FAT32 volumes are only supported if your installing **Windows 95 OSR2** or later
 You will also need to mount the Windows 95 CD-ROM. There are a few ways of doing so, but this guide assumes you have a ISO image.
 
 If you have a copy of the Windows 95 CD-ROM as an ISO (or a cue/bin pair), you can mount it as follows:
+[source, console]
 ....
 IMGMOUNT D Win95.iso
 ....
@@ -192,6 +204,7 @@ IMGMOUNT D Win95.iso
 While not strictly necessary, as it is possible to run SETUP.EXE directly from the CD-ROM (if you have the CD-ROM automatically mounted in your [autoexec] section of the config file).
 It is recommended to copy the installation files (contents of the WIN95 directory on the CD-ROM) to your HDD image, as it will prevent Windows 95 from asking for the CD-ROM when it needs additional files later.
 
+[source, console]
 ....
 XCOPY D:\WIN95 C:\WIN95 /I /E
 ....
@@ -207,6 +220,7 @@ image::images/Windows:Windows_95_SETUP_01.png[Windows 95 SETUP.EXE Select Direct
 === Running SETUP.EXE
 You can now run SETUP.EXE.
 
+[source, console]
 ....
 C:
 CD \WIN95
@@ -219,8 +233,9 @@ The actual steps will not be covered in this guide but are pretty self-explanato
 When the installer reboots DOSBox-X, and you're back at the DOSBox-X ``Z:\`` prompt, type ``EXIT``.
 
 Now edit your ``win98.conf`` config file.
-At the end of the file, in the [autoexec] section, add the following two lines:
+At the end of the file, in the `[autoexec]` section, add the following two lines:
 
+[source, console]
 ....
 IMGMOUNT C hdd.img
 BOOT C:
@@ -229,6 +244,7 @@ BOOT C:
 Save the config file, and at the command-prompt of your host PC you can type the below command to continue with the next phase of the installation process.
 This is also the command you use, after the installation is finished, to start Windows 95 in DOSBox-X.
 
+[source, console]
 ....
 dosbox-x -conf win95.conf
 ....
@@ -236,6 +252,7 @@ dosbox-x -conf win95.conf
 === Booting Windows 95 after installation
 After the installation is finished, you can start Windows 95 from the command-prompt of your host PC, with the following command:
 
+[source, console]
 ....
 dosbox-x -conf win95.conf
 ....
@@ -267,6 +284,8 @@ The option to load image files from the menu bar becomes unavailable the moment 
 This is a known limitation that hopefully will be resolved in the near future.
 
 For now, you can work around it, by specifying multiple image files with the IMGMOUNT command as such:
+
+[source, console]
 ....
 IMGMOUNT A disk1.img disk2.img disk3.img
 IMGMOUNT D cd1.iso cd2.iso cd3.iso
@@ -295,6 +314,7 @@ In some cases, this is not possible, such as:
 
 To enable NE2000 emulation with the pcap back-end, add the following to your ``win95.conf`` config file:
 
+[source, ini]
 ....
 [ne2000]
 ne2000=true
@@ -320,6 +340,7 @@ But obviously, it has its own limitations.
 
 To enable NE2000 emulation with the SLIRP back-end, add the following to your ``win95.conf`` config file:
 
+[source, ini]
 ....
 [ne2000]
 ne2000=true
@@ -420,7 +441,7 @@ If networking does not work, see: link:Guide%3ASetting-up-networking-in-DOSBox%E
 == Emulated video adapter and video mode
 The default video adapter that DOSBox-X emulates is the S3 Trio64, which is the best emulated video adapter that DOSBox-X offers, with the widest range of resolutions and colour depths.
 
-There is a newer S3 video driver for Win95, version link:http://files.mpoli.fi/hardware/display/s3/w9521103.zip[2.11.03], dated June 12, 1996.
+There is a newer S3 video driver for Win95, version link:https://vogonsdrivers.com/getfile.php?fileid=1325&menustate=0[2.41.07], dated Dec 17, 1997.
 
 This update adds some additional video modes. But it does not add support for 8MB video RAM, or wide-screen video modes.
 
@@ -440,15 +461,18 @@ A few enhancements have been made to the emulated S3 Trio64, compared to a real 
 However, these enhancements cannot be used in Windows 95 with the S3 video driver due to driver limitations.
 As such you will be limited to the above video modes with this driver.
 
-NOTE: If you use the S3 2.02.04 driver you will experience graphical problems (green tint) in 32-bit colour mode.
-These problems will not be completely solved by upgrading from 2.02.04 to 2.11.03.
-The only known solution for now if you used the 2.02.04 driver is to re-install Win95 and use the 2.11.03 driver instead.
+NOTE: If you use an older S3 driver you may experience graphical problems (green tint) in 32-bit colour mode.
+These problems may not be completely solved by upgrading to the latest driver.
+The only known solution for now if you used an older driver is to re-install Win95 and use the 2.41.07 driver instead.
 
 === VESA driver
 These restrictions can be overcome by switching to the link:https://bearwindows.zcm.com.au/vbe9x.htm[Universal VESA/VBE Video Display Driver (VBEMP)].
 
 First add the following lines to your DOSBox-X config file in the [video] section:
+
+[source, ini]
 ....
+[video]
 allow high definition vesa modes=true
 allow unusual vesa modes=true
 allow low resolution vesa modes=false
@@ -468,7 +492,7 @@ NOTE: One often heard complaint of the real SB16 Vibra is its CQM synthesis, whi
 However, DOSBox-X does not really emulate the CQM, instead it uses the same OPL3 emulation as for the regular SB16 model.
 Therefore, the CQM sound quality issues with the real SB16 Vibra do not apply to DOSBox-X.
 
-An optional driver link:http://vogonsdrivers.com/getfile.php?fileid=50&menustate=0[update to 4.38.14] is available on the VOGONS Vintage Driver Library (ignore that the download claims it is for Windows 98, the update is for both Windows 95 and 98).
+An optional driver link:https://vogonsdrivers.com/getfile.php?fileid=50&menustate=0[update to 4.38.14] is available on the VOGONS Vintage Driver Library (ignore that the download claims it is for Windows 98, the update is for both Windows 95 and 98).
 
 WARNING: There have been reports from some users that with sound enabled, that Windows 9x games crash.
 If you encounter similar issues, try to set ``sbtype=none`` and see if the game works.
@@ -492,6 +516,7 @@ For the best print quality, you will want to print to a PostScript printer in Wi
 
 First, set up your DOSBox-X config to print to a file as such:
 
+[source, ini]
 ....
 [dosbox]
 captures=capture
@@ -515,12 +540,14 @@ And perhaps try changing the spool setting to "Start printing after last page is
 When you print, a .prt file in your ``captures=`` directory will be created, which despite the extension, is actually a PostScript file.
 
 On Linux and macOS, PostScript files are natively supported and can be viewed and printed.
-On a Windows host, it is necessary to install a separate PostScript viewer such as link:http://pages.cs.wisc.edu/~ghost/[GSview].
+On a Windows host, it is necessary to install a separate PostScript viewer such as link:https://pages.cs.wisc.edu/~ghost/[GSview].
 
 === Epson emulation
 As an alternative, you can use the integrated Epson printer emulation, but the output quality will be significantly less compared to PostScript.
 
 First, set up your DOSBox-X config to emulate an Epson printer as such:
+
+[source, ini]
 ....
 [parallel]
 parallel1=printer
@@ -548,6 +575,8 @@ As such a "PCI Multimedia Video Device" will show in Device Manager with a yello
 A driver package is available link:https://www.philscomputerlab.com/drivers-for-voodoo.html[here (v3.01.00)] to enable support.
 
 If for some reason you do not want 3dfx Voodoo emulation, it can be disabled by adding the following lines to your DOSBox-X config:
+
+[source, ini]
 ....
 [voodoo]
 voodoo_card=false
@@ -565,6 +594,7 @@ The work-around is to use the SDL1 DOSBox-X instead.
 
 You need to set the following DOSBox-X config option:
 
+[source, ini]
 ....
 [voodoo]
 glide=true
@@ -589,6 +619,8 @@ Starting with DOSBox-X 2022.08.0, there is optional support to dynamically conve
 This can be accomplished in one of two ways. Either when you issue the `boot` command, you add the option `-convertfat`. e.g. `boot c: -convertfat`.
 
 Or by setting the following option in your DOSBox-X config file:
+
+[source, ini]
 ....
 [sdl]
 convertdrivefat = true

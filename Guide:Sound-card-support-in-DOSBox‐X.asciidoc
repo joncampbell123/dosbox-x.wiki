@@ -286,6 +286,8 @@ It was the first popular sound card for IBM PC's and compatibles.
 It was an easy card to clone, resulting in many AdLib compatible sound cards.
 
 AdLib can be emulated with the following config settings:
+
+[source, ini]
 ....
 [sblaster]
 sbtype=none
@@ -295,6 +297,8 @@ oplmode=opl2
 However, the above is normally not needed as the later Sound Blaster cards, such as the sb16 that DOSBox-X by default emulates, are all backward compatible with the AdLib Music Synthesizer Card.
 
 NOTE: Some programs may require the AdLib ``SOUND.COM`` TSR to be loaded. See the link:https://www.vogons.org/viewtopic.php?f=33&t=76607p[Sound Driver Pack] for details.
+
+NOTE: Some games may fail to detect the AdLib, if the CPU cycles are set too high.
 
 * link:https://en.wikipedia.org/wiki/Ad_Lib,_Inc.[Wikipedia: AdLib]
 * link:https://www.dosdays.co.uk/topics/Manufacturers/adlib.php[DOS Days: AdLib]
@@ -437,6 +441,8 @@ Some key features of the SB 16
 - 16bit 44kHz DAC for digital samples
 
 Sound Blaster 16 emulation is enabled by default, and can be enabled by setting ``sbtype=sb16`` in the ``[sblaster]`` section of the DOSBox-X config file.
+
+NOTE: There are variations of the Sound Blaster 16 with an ASP (Advanced Signal Processor), also known as the CSP (Creative Signal Processor). Only a subset of the ASP functionality is implemented in DOSBox-X. In general, you should not expect programs using the ASP to work properly.
 
 NOTE: DOSBox-X also provides a ``sbtype=sb16vibra`` variation, which emulates the Sound Blaster ViBRA16.
 There is no advantage for games to use the sb16vibra over the sb16.
@@ -818,6 +824,8 @@ This is a hack for the Electromotive Force 'Internal Damage' demo which apparent
 The AdLib Gold 1000 was released in 1992. It is backward compatible with the earlier *AdLib Music Synthesizer Card*, but not with the Sound Blaster cards.
 
 This card is only partly emulated, for instance no DAC emulation, by using the following config settings:
+
+[source, ini]
 ....
 [sblaster]
 sbtype=none
