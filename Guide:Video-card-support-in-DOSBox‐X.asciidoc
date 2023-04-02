@@ -217,7 +217,7 @@ WARNING: The `allow more than 640kb base memory` configuration option allows mor
 
 ==== Composite graphics mode:
 One of the features, at least of the IBM CGA adapters, is that they support two types of monitors.
-Either a digital RGBI monitor, or an analogue composite monitor (or NTSC TV) connected via RCA.
+Either a digital RGBI (RGB with Intensity) monitor, or an analogue composite monitor (or NTSC TV) connected via RCA.
 
 The composite connection suffers from a lower quality picture with colour bleeding.
 But it also allows for something called artefact colours, which was a way to have more colours.
@@ -614,11 +614,11 @@ Links:
 
 * link:https://www.vgamuseum.info/index.php/component/k2/item/351-s3-vision864[S3 Vision864 at the VGA Museum]
 
-==== S3 Vision964
+===== S3 Vision964
 Introduced in early 1994.
 Apart from faster dual-ported video memory and larger memory sizes, identical to the Vision864.
 
-Available in 2, 4 and 8MB video memory configurations.
+Available in 2 and 4 MB video memory configurations.
 
 This mode can be set using ``machine=svga_s3vision964`` in your DOSBox-X config file.
 
@@ -638,7 +638,7 @@ Links:
 
 * link:https://www.vgamuseum.info/index.php/component/k2/item/353-s3-vision868[S3 Vision868 at the VGA Museum]
 
-==== S3 Vision968
+===== S3 Vision968
 Introduced in April 1995.
 Apart from faster dual-ported video memory and larger memory sizes, identical to the Vision868.
 

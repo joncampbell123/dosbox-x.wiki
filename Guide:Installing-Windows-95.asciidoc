@@ -96,13 +96,8 @@ Larger values may be possible with tweaks but are not covered here.
 
 == General installation Notes
 
-* Some parts of the installation can take a considerable amount of time.
-You may be able to speed this up considerably (depending on the host CPU) by using the DOSBox-X Turbo mode, which can be enabled from the drop-down menu bar by selecting "CPU" followed by "Turbo (Fast Forward)".
-This turbo mode is not like the old Turbo button on retro PCs, but functions more like a fast-forward, and therefore should not be used when interacting with the guest OS.
-Starting with DOSBox-X 0.83.21 the turbo mode is automatically disabled the moment a key is pressed, to prevent spurious keypresses to be registered causing undesirable effects.
-* When creating your HDD image with ``IMGMAKE``, instead of specifying a custom size, you can choose a pre-defined template. The pre-defined HDD templates can be seen by running ``IMGMAKE`` without arguments.
 * If you get a prompt stating that C:\WINDOWS already exists, ignore it, and continue the installation.
-* During the installation it may ask you if you have a CD-ROM, Network card or sound card that you want it to scan for. If you have NE2000 enabled in your DOSBox-X config file, you may want to check the Network adapter check box. Your DOSBox-X CD-ROM and Sound Card will be detected regardless if you check its box or not.
+* During the installation you may be asked if you have a CD-ROM, Network card or sound card that you want it to scan for. If you have NE2000 enabled in your DOSBox-X config file, you may want to check the Network adapter check box. Your DOSBox-X CD-ROM and Sound Card will be detected regardless if you check its box or not.
 * In case you installed Windows 95 OSR2.5 you may have noticed that you did not get IE4 and the Active Desktop features. This is because this is an optional installation. On the CD, simply run \WIN95\IE4SETUP.EXE to install it. While there is no real advantage to either feature, installing it does bring some new and updated libraries such as MSVCRT.DLL and COMCTL32.DLL that some programs need.
 
 == Dynamic vs Normal core
@@ -116,11 +111,33 @@ Should you run into problems such as application crashes or a Windows 95 blue-sc
 
 One known issue is that opening a DOS window in Windows 95 will cause a crash when not using ``core=normal``.
 
+== Turbo mode
+Some parts of the installation, but also starting Windows 95 can take a considerable amount of time.
+
+You may be able to speed this up considerably (depending on the host CPU) by using the DOSBox-X Turbo mode, which can be enabled from the drop-down menu bar by selecting "CPU" followed by "Turbo (Fast Forward)".
+This turbo mode is not like the old Turbo button on retro PCs, but functions more like a fast-forward, and therefore should not be used when interacting with the guest OS.
+
+By default, the moment you press a key on the keyboard, turbo mode will disengage.
+
+WARNING: Using the mouse not disengage turbo mode, and double-clicks will be almost impossible to achieve as long as turbo mode is active.
+
+You may also want to enable turbo mode by default to allow Windows 95 to startup quicker by merging the following settings into your DOSBox-X config file.
+
+[source, ini]
+....
+[cpu]
+turbo = true
+....
+
+NOTE: This will cause some audio distortion on Windows 95 startup, if you have the Windows startup sound enabled.
+
 == Creating a Harddisk image
 
 NOTE: In addition to the below DOSBox-X command line utility, starting with DOSBox-X 0.83.9 it is possible to create harddisk images from the DOSBox-X menu.
 Go to the "DOS" menu and select "Create blank disk image…​".
 This option allows for various common harddisk types to be created, for less common types you need to use the command line utility.
+
+NOTE: When creating your HDD image with ``IMGMAKE``, instead of specifying a custom size, you can choose a pre-defined template. The pre-defined HDD templates can be seen by running ``IMGMAKE`` without arguments.
 
 Some quick rules about IMGMAKE (for more detail, see: link:Guide%3AManaging-image-files-in-DOSBox%E2%80%90X[Guide: Managing image files in DOSBox-X]):
 
@@ -264,14 +281,14 @@ Once Windows 95 is installed, here is some additional software you may want to i
 
 * Install Microsoft .NET framework version 1.0 and 1.1 (includes Visual C++ 2003 runtime)
 * Install Unofficial Windows 95 OSR2 Service Pack 1.05
-* Install/Update to Internet Explorer 5.5SP2 (rarely needed)
-* Install WinG 1.0 (needed by just a few games, and those games typically include it)
-* Install DCOM 4.71.1015.0 (DCOM95.EXE)
-* Install/Update to DirectX 8.0a
-* Install/Update to Windows Media Player 6.4
+* Install/Update to Microsoft Internet Explorer 5.5SP2 (rarely needed)
+* Install Microsoft WinG 1.0 (needed by just a few games, and those games typically include it)
+* Install Microsoft DCOM 4.71.1015.0 (DCOM95.EXE)
+* Install/Update to Microsoft DirectX 8.0a
+* Install/Update to Microsoft Windows Media Player 6.4
 * Install Adobe Acrobat Reader 5.05
 * Install/Update to Adobe Flash Player 8.0.24.0
-* Install Apple Quicktime 5.0.5
+* Install Apple QuickTime 5.0.5
 * Install the link:https://www.philscomputerlab.com/drivers-for-voodoo.html[3dfx Voodoo 3.01.00 reference drivers]
 
 This may also be of interest: link:https://msfn.org/board/topic/176623-last-versions-of-software-for-windows-95/[Forum thread about: Last versions of software for Windows 95]
@@ -441,7 +458,7 @@ If networking does not work, see: link:Guide%3ASetting-up-networking-in-DOSBox%E
 == Emulated video adapter and video mode
 The default video adapter that DOSBox-X emulates is the S3 Trio64, which is the best emulated video adapter that DOSBox-X offers, with the widest range of resolutions and colour depths.
 
-There is a newer S3 video driver for Win95, version link:https://vogonsdrivers.com/getfile.php?fileid=1325&menustate=0[2.41.07], dated Dec 17, 1997.
+There is a newer S3 video driver for Win95, version link:https://www.dosdays.co.uk/topics/Manufacturers/s3_downloads.php#Trio32[2.11.03], dated June 12, 1996.
 
 This update adds some additional video modes. But it does not add support for 8MB video RAM, or wide-screen video modes.
 
@@ -450,7 +467,7 @@ The available video modes with the updated S3 Trio64 driver are:
 * 4-bit colour (16): 640x480
 * 8-bit colour (256): 640x480, 800x600, 1024x768, 1152x864, 1280x1024 and 1600x1200
 * 16-bit colour (65536): 640x480, 800x600, 1024x768 and 1280x1024
-* 24-bit colour (16.7M): 640x480 (currently broken in DOSBox-X)
+* 24-bit colour (16.7M): 640x480
 * 32-bit colour (16.7M + alpha): 640x480, 800x600 and 1024x768
 
 A few enhancements have been made to the emulated S3 Trio64, compared to a real S3 Trio64:
@@ -463,7 +480,7 @@ As such you will be limited to the above video modes with this driver.
 
 NOTE: If you use an older S3 driver you may experience graphical problems (green tint) in 32-bit colour mode.
 These problems may not be completely solved by upgrading to the latest driver.
-The only known solution for now if you used an older driver is to re-install Win95 and use the 2.41.07 driver instead.
+The only known solution for now if you used an older driver is to re-install Win95 and use the 2.11.03 driver instead.
 
 === VESA driver
 These restrictions can be overcome by switching to the link:https://bearwindows.zcm.com.au/vbe9x.htm[Universal VESA/VBE Video Display Driver (VBEMP)].
