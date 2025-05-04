@@ -13,7 +13,7 @@ toc::[]
 DOSBox-X has support for emulating either a General MIDI or a Roland MT-32 synthesizer.
 In addition, it is possible to use an external MIDI synthesizer, either real or software.
 
-NOTE: As of DOSBox-X version 0.83.6, the DOSMID program is included in DOSBox-X and will appear on the virtual Z: drive, which can be used to playback MIDI/RMI/MUS audio files.
+NOTE: The DOSMID program is included in DOSBox-X and will appear on the virtual Z: drive, which can be used to playback MIDI/RMI/MUS audio files.
 
 NOTE: You can check the currently active MIDI setup in DOSBox-X by going to the Sound option on the menu bar (when in windowed mode), and selecting "Show MIDI device configuration".
 
@@ -138,7 +138,7 @@ The MT-32 emulation that is integrated into DOSBox-X is based on the link:https:
 
 Emulation is provided for the original MT-32 (aka "MT-32 Old"), the revised MT-32 (aka "MT-32 New"), and the CM-32L and LAPC-I.
 
-NOTE: If a game offers a "Sound Canvas", Roland SC-55, Roland SCC-I or a Roland RAP-10 option you want to try, look at the link:#General-MIDI-Emulation[General MIDI Emulation] section below instead.
+NOTE: If a game offers a "Sound Canvas", Roland SC-55, Roland SCC-I or a Roland RAP-10 option you want to try, look at the link:#GeneralMIDIEmulation[General MIDI Emulation] section below instead.
 
 === MT-32
 There are slight differences between the MT-32 Old and New revisions which in some cases can cause games composed on one to not sound quite right if played back on a different revision.
@@ -381,7 +381,7 @@ mididevice=fluidsynth
 In some cases, you may also need to specify a SoundFont file with ``fluid.soundfont=``, and the sound server with ``fluid.driver=``
 
 === Windows Setup
-FluidSynth support is included in both Visual Studio and MinGW builds by default in DOSBox-X version 0.83.7 and later. You can add the following lines to your DOSBox-X config file.
+FluidSynth support is included in both Visual Studio and MinGW builds by default. You can add the following lines to your DOSBox-X config file.
 
 ....
 [midi]
@@ -545,7 +545,7 @@ Specifies the chorus type. 0 is sine wave, 1 is triangle wave.
 
 == TiMidity{plus}{plus}
 TiMidity{plus}{plus} is a MIDI software synthesis, primarily for Linux.
-You should consider using FluidSynth instead.
+It is no longer actively maintained, and you should consider using FluidSynth instead.
 But if you want to try TiMidity{plus}{plus}, install the timidity{plus}{plus} package with your package manager, and also install a SoundFont like FluidR3_GM.
 
 You then need to point TiMidity{plus}{plus} to the SoundFont you want to use, for this edit ``/etc/timidity++/timidity.cfg`` and make sure the ``soundfont`` setting points to a valid SF2 or SF3 SoundFont file.
@@ -585,7 +585,7 @@ midiconfig=localhost:8000
 ....
 
 Alternatively it is also possible to connect to TiMidity{plus}{plus} over ALSA as follows.
-First locate the ALSA MIDI device that got assigned to TiMidity{plus}{plus} using ``aconnect -i`` (in the Linux terminal) or ``mixer /listmidi alsa`` (in the command line of DOSBox-X 0.83.12 or later). Then use the following config options:
+First locate the ALSA MIDI device that got assigned to TiMidity{plus}{plus} using ``aconnect -i`` (in the Linux terminal) or ``mixer /listmidi alsa`` (in the command line of DOSBox-X). Then use the following config options:
 
 [source, ini]
 ....
@@ -596,16 +596,16 @@ midiconfig=128:0
 
 == ALSA
 ALSA is the low-level Linux sound system.
-You can use ALSA if you have a real MIDI sequencer, or a sound card with MIDI support.
-You can optionally also use ALSA with a separate software sequencer that creates a ALSA MIDI interface, such as TiMidity{plus}{plus} or Munt.
+You can use ALSA if you have a real MIDI sequencer, or a sound card with General MIDI support.
+You can optionally also use ALSA with a separate software sequencer that creates a ALSA MIDI interface, such as link:https://timidity.sourceforge.net/[TiMidity{plus}{plus}], link:https://munt.sourceforge.net/[Munt] or link:https://github.com/skjelten/emusc[EmuSC].
 
-In DOSBox-X 0.83.12 or later you can use DOSBox-X’s built-in MIXER command to find which "device" is your MIDI output, e.g.
+You can use DOSBox-X’s built-in MIXER command to find which "device" is your MIDI output, e.g.
 
 ``mixer /listmidi alsa``
 
 Alternatively, you can use the command ``aconnect -i`` in the Linux terminal to find which "device" is your MIDI output.
 
-Once you get the device ID (e.g. 128:0) you can then add it to the ``midiconfig=`` line.
+Once you get the device ID (typically 128:0 for the first MIDI device) you can then add it to the ``midiconfig=`` line.
 E.g.
 
 [source, ini]
@@ -618,7 +618,7 @@ midiconfig=128:0
 == OSS
 OSS is an older low-level sound system for Unix and Linux.
 It should not be used if you have ALSA.
-You can use OSS if you have a real MIDI sequencer, or a sound card with MIDI support.
+You can use OSS if you have a real MIDI sequencer, or a sound card with General MIDI support.
 
 TBD.
 

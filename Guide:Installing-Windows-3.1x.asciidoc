@@ -69,7 +69,7 @@ This guide does not look to replicate those guides. Instead, this guide will hav
 * Some parts of the installation can take a considerable amount of time.
 You may be able to speed this up considerably (depending on the host CPU) by using the DOSBox-X Turbo mode, which can be enabled from the drop-down menu bar by selecting "CPU" followed by "Turbo (Fast Forward)".
 This turbo mode is not like the old Turbo button on retro PCs, but functions more like a fast-forward, and therefore should not be used when interacting with the guest OS.
-Starting with DOSBox-X 0.83.21 the turbo mode is automatically disabled the moment a key is pressed, to prevent spurious keypresses to be registered causing undesirable effects.
+The turbo mode is automatically disabled the moment a key is pressed, to prevent spurious keypresses to be registered causing undesirable effects.
 
 == DOSBox-X config file
 It is recommended that you create a custom DOSBox-X config file for running Windows 3.1x
@@ -306,17 +306,18 @@ You can optionally create a shortcut on your desktop to start Windows 3.1x direc
 Once Windows 3.1x is installed, here is some additional software you may want to install or update:
 
 * Updated Video and Audio drivers
-* Microsoft Win32s 1.30c
-* Microsoft Video for Windows 1.1e
-* Microsoft WinG API 1.0
-* Apple QuickTime 2.1.2
-* Adobe Acrobat Reader 3.01
-* Adobe Type Manager 3.02
+* link:https://winworldpc.com/product/win32s/130[Microsoft Win32s 1.30c]
+* link:https://winworldpc.com/product/video-for-windows/1x[Microsoft Video for Windows 1.1e]
+* link:https://archive.org/details/WING10[Microsoft WinG API 1.0]
+* link:https://winworldpc.com/product/quicktime/2x[Apple QuickTime 2.1.2]
+* link:https://winworldpc.com/product/acrobat-reader/3x[Adobe Acrobat Reader 3.01]
+* link:https://winworldpc.com/product/adobe-type-manager/3x[Adobe Type Manager 3.02]
+* link:https://archive.org/details/adobeps312[Adobe PostScript driver 3.1.2]
 
 == Video driver
 See link:Guide%3AVideo-card-support-in-DOSBox‐X[Video card support in DOSBox‐X] for more information about the various video cards, and available options.
 
-NOTE: The generic "Super VGA" driver included with Windows 3.1x only works with `machine=svga_et4000`.
+NOTE: The generic "Super VGA" driver included with Windows 3.1x only works under DOSBox-X with `machine=svga_et4000`.
 Regardless, It is recommended to use the default VGA video driver during Windows 3.1x installation, and install a 3rd party SVGA driver afterwards.
 
 NOTE: If you intend to use Video for Windows (VFW), first install VFW and then the updated S3 video driver. Alternatively, reinstall the S3 video driver after installing VFW. Failing to do so may result in VFW playback giving a green window.
@@ -411,7 +412,7 @@ NOTE: These old windows versions had no support for mice with scroll wheels. By 
 This can be controlled by the `mouse_wheel_key=` setting in the `[sdl]` section of your DOSBox-X config file.
 
 === VMWare mouse driver - option #1
-DOSBox-X 0.83.24 or later also supports the VMware mouse protocol, and there is a 3rd party link:https://github.com/NattyNarwhal/vmwmouse[VMware mouse driver for Windows 3.x] written by NattyNarwhal.
+DOSBox-X also supports the VMware mouse protocol, and there is a 3rd party link:https://github.com/NattyNarwhal/vmwmouse[VMware mouse driver for Windows 3.x] written by NattyNarwhal.
 As such you can install the VMware mouse driver for Windows 3.1x, and you will be able to move the mouse in and out of DOSBox-X seamlessly.
 
 Simply run the DOS based SETUP.EXE program for Windows 3.1x and select "Mouse" followed by "Other". Then type the location where you saved the unpacked VMware mouse driver for Windows 3.1x.
@@ -472,7 +473,7 @@ To enable networking, you first need to enable NE2000 network adapter emulation 
 
 === Enabling NE2000 in your DOSBox-X config file
 
-Starting with DOSBox-X 0.83.12 there are two different back-ends to the NE2000 adapter emulation.
+There are two different back-ends to the NE2000 adapter emulation.
 The default back-end is ``backend=pcap``.
 
 ==== backend=pcap
@@ -580,7 +581,9 @@ captures=capture
 parallel1=file timeout=2000
 ....
 
-Next in Windows 3.1x, select any PostScript printer such as the "QMS ColorScript 100", during printer setup connected to LPT1.
+You can either use the PostScript driver bundled with Windows 3.1x, or alternatively install the newer Adobe PostScript 3.1.2 driver.
+
+If using the bundled driver, select any PostScript printer such as the "QMS ColorScript 100", during printer setup connected to LPT1.
 
 image::images/Windows:Windows_3.11_PS_SETUP.png[Windows 3.11 PostScript Printer setup]
 
@@ -655,17 +658,16 @@ Like before it will start the game without the Windows splash screen, but now wh
 This way you can launch Windows games from a DOS batch file, or from a DOSBox launcher such as link:https://dbgl.org/[DBGL].
 
 == Known limitations
-- When booting a guest OS, such an MS-DOS with Windows 3.1x in DOSBox-X, so-called folder mounts are not supported.
-Any folders of the host you mount before starting MS-DOS will **NOT** be available in DOS and Windows 3.1x.
-Only image mounts (HDD, Floppy or CD) using `imgmount` are possible in combination with booting a guest OS.
+- When booting a guest OS, such an MS-DOS with Windows 3.1x in DOSBox-X, so-called folder mounts are only partly supported.
+Only harddisk folder mounts will be available to the guest OS, and this excludes the boot drive as DOSBox-X cannot boot from a folder mount.
 
-- If you intend at any point to use a Floppy during your usage of Windows 3.1x, you must mount a floppy **before** starting Windows 3.1x.
-You can load a different Floppy, once you started Windows 3.1x this way from the DOSBox-X menus.
-If you don't load a floppy before and attach it afterwards, it may appear to work in Windows 3.1x, but it will not work properly, and you get strange errors.
+- If you intend at any point to use a diskette during your usage of Windows 3.1x, you must mount a diskette image **before** starting Windows 3.1x.
+You can change the diskette, once you started Windows 3.1x from the DOSBox-X menus.
+But if a diskette drive is not present when starting Windows 3.1x, and you attach it afterwards, it will not work properly, and you get strange errors.
 
-- If you intend at any point to use a CD during your usage of Windows 3.1x, you must mount a CD **before** starting Windows 3.1x.
-You can load a different CD from the DOSBox-X menus, once you started Windows 3.1x.
-But if a CD is not present when starting Windows 3.1x the drive is simply missing, and you cannot add it without quitting and restarting Windows 3.1x.
+- If you intend at any point to use a CD during your usage of Windows 3.1x, you must mount a CD image **before** starting Windows 3.1x.
+You can change the CD, once you started Windows 3.1x from the DOSBox-X menus.
+But if a CD-ROM drive is not present when starting Windows 3.1x the drive is simply missing, and you cannot add it without quitting and restarting Windows 3.1x.
 
 == Outstanding issues
 ** Using 32Bit Disk and File lowers performance.

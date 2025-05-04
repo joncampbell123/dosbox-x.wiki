@@ -63,7 +63,7 @@ Instead, this guide will have some install guidance and hints and tips not cover
 * Some parts of the installation can take a considerable amount of time.
 You may be able to speed this up considerably (depending on the host CPU) by using the DOSBox-X Turbo mode, which can be enabled from the drop-down menu bar by selecting "CPU" followed by "Turbo (Fast Forward)".
 This turbo mode is not like the old Turbo button on retro PCs, but functions more like a fast-forward, and therefore should not be used when interacting with the guest OS.
-Starting with DOSBox-X 0.83.21 the turbo mode is automatically disabled the moment a key is pressed, to prevent spurious keypresses to be registered causing undesirable effects.
+The turbo mode is automatically disabled the moment a key is pressed, to prevent spurious keypresses to be registered causing undesirable effects.
 * Unless noted otherwise, Windows 3.1 drivers are not backward compatible with Windows 3.0.
 
 === Windows 3.0a with Multimedia Extensions specific notes
@@ -383,7 +383,7 @@ NOTE: These old windows versions had no support for mice with scroll wheels. By 
 This can be controlled by the `mouse_wheel_key=` setting in the `[sdl]` section of your DOSBox-X config file.
 
 === VMWare mouse driver
-DOSBox-X 0.83.24 or later also supports the VMware mouse protocol.
+DOSBox-X also supports the VMware mouse protocol.
 There is a 4rd party Windows 3.0 mouse driver link:https://git.javispedro.com/cgit/vbados.git/about/[VBMOUSE.DRV] by @javispedro, including support for the scroll wheel.
 
 If you are running Windows 3.0 directly in the DOSBox-X integrated DOS environment, do not load the VBMOUSE.EXE driver. Only install the VBMOUSE.DRV in Windows 3.0.
@@ -530,14 +530,13 @@ Like before it will start the game without the Windows splash screen, but now wh
 This way you can launch Windows games from a DOS batch file, or from a DOSBox launcher such as link:https://dbgl.org/[DBGL].
 
 == Known limitations
-- When booting a guest OS, such an MS-DOS with Windows 3.0 in DOSBox-X, so-called folder mounts are not supported.
-Any folders of the host you mount before starting MS-DOS will **NOT** be available in DOS and Windows 3.0.
-Only image mounts (HDD, Floppy or CD) using `imgmount` are possible in combination with booting a guest OS.
+- When booting a guest OS, such an MS-DOS with Windows 3.0 in DOSBox-X, so-called folder mounts are only partly supported.
+Only harddisk folder mounts will be available to the guest OS, and this excludes the boot drive as DOSBox-X cannot boot from a folder mount.
 
-- If you intend at any point to use a Floppy during your usage of Windows 3.0, you must mount a floppy **before** starting Windows 3.0.
-You can load a different Floppy, once you started Windows 3.0 this way from the DOSBox-X menus.
-If you don't load a floppy before and attach it afterwards, it may appear to work in Windows 3.0, but it will not work properly, and you get strange errors.
+- If you intend at any point to use a diskette during your usage of Windows 3.0, you must mount a diskette image **before** starting Windows 3.0.
+You can change the diskette, once you started Windows 3.0 from the DOSBox-X menus.
+But if a diskette drive is not present when starting Windows 3.0, and you attach it afterwards, it will not work properly, and you get strange errors.
 
-- If you intend at any point to use a CD during your usage of Windows 3.0, you must mount a CD **before** starting Windows 3.0.
-You can load a different CD from the DOSBox-X menus, once you started Windows 3.0.
-But if a CD is not present when starting Windows 3.0 the drive is simply missing, and you cannot add it without quitting and restarting Windows 3.0.
+- If you intend at any point to use a CD during your usage of Windows 3.0, you must mount a CD image **before** starting Windows 3.0.
+You can change the CD, once you started Windows 3.0 from the DOSBox-X menus.
+But if a CD-ROM drive is not present when starting Windows 3.0 the drive is simply missing, and you cannot add it without quitting and restarting Windows 3.0.

@@ -83,7 +83,7 @@ NOTE: You can increase the allocated RAM up to the Windows ME maximum of 512MB b
 Larger values may be possible with tweaks but are not covered here.
 
 == Dynamic vs Normal core
-Starting with DOSBox-X 0.83.10 the dynamic_x86 core, which should perform much better, has been sufficiently enhanced that it can now be used for most use-cases with Windows ME.
+The dynamic_x86 core, which should perform much better, has been sufficiently enhanced that it can now be used for most use-cases with Windows ME.
 
 However, for now we still recommend that you do the installation of Windows ME using ``core=normal`` until issue link:https://github.com/joncampbell123/dosbox-x/issues/2215[#2215] is resolved.
 
@@ -113,7 +113,7 @@ NOTE: This will cause some audio distortion on Windows ME startup, if you have t
 
 == Creating a Harddisk image
 
-NOTE: In addition to the below DOSBox-X command line utility, starting with DOSBox-X 0.83.9 it is possible to create harddisk images from the DOSBox-X menu.
+NOTE: In addition to the below DOSBox-X command line utility, it is possible to create harddisk images from the DOSBox-X menu.
 Go to the "DOS" menu and select "Create blank disk image…".
 This option allows for various common harddisk types to be created, for less common types you need to use the command line utility.
 
@@ -158,9 +158,7 @@ IMGMAKE hdd.img -t hd -size 16384
 It is possible to boot directly from the Windows ME CD-ROM, as long as you have the "OEM Full" edition, in which case no separate bootdisk is needed.
 
 === Requirements
-
-* DOSBox-X 0.83.12 or later, these instructions will NOT work with other DOSBox forks.
-* Windows ME *OEM Full* edition CD-ROM image (named "WinME.iso" in the example below).
+A Windows ME **OEM Full** edition CD-ROM image (named "WinME.iso" in the example below).
 
 Getting this image file is outside the scope of this guide.
 
@@ -231,9 +229,7 @@ The \WIN9X\OLS sub-directory can however be skipped which will save roughly 42MB
 This method will start the installation from DOSBox-X and does not require a bootable CD-ROM image.
 
 === Requirements
-
-* DOSBox-X 0.83.12 or later, these instructions will NOT work with other DOSBox forks.
-* Windows ME CD-ROM image (named "WinME.iso" in the example below).
+A Windows ME CD-ROM image (named "WinME.iso" in the example below).
 
 Getting this image file is outside the scope of this guide.
 
@@ -293,13 +289,18 @@ The actual steps will not be covered in this guide, but are pretty self-explanat
 When the installer reboots DOSBox-X, and you're back at the DOSBox-X ``Z:\`` prompt, type ``EXIT``.
 
 Now edit your ``winme.conf`` config file.
-At the end of the file, in the [autoexec] section, add the following two lines:
+At the end of the file, in the [autoexec] section, add the following lines:
 
 [source, console]
 ....
-IMGMOUNT C hdd.img
+IMGMOUNT 0 empty -fs none -t floppy
+IMGMOUNT 1 empty -fs none -t floppy -size 512,15,2,80
+IMGMOUNT C hdd.img -ide 1m
+IMGMOUNT D empty -t iso -ide 2m
 BOOT C:
 ....
+
+NOTE: The current DOSBox-X release seems to have a bug where WinME will only see the first floppy drive.
 
 Save the config file, and at the command-prompt of your host PC you can type the below command to continue with the next phase of the installation process.
 This is also the command you use, after the installation is finished, to start Windows ME in DOSBox-X.
@@ -324,37 +325,39 @@ Once Windows ME is installed, here is some additional software you may want to i
 
 * Install Microsoft .NET framework version 1.0, 1.1 and 2.0
 * Install Microsoft Visual C++ 2005 runtime
-* Update to Microsoft Internet Explorer 6.0 (rarely needed)
+* Update to link:https://winworldpc.com/product/internet-explorer/ie-6[Microsoft Internet Explorer 6.0] (rarely needed)
 * Update to Microsoft DirectX 9.0c
 * Install Microsoft Windows Installer 2.0
-* Install Microsoft WinG 1.0 (needed by just a few games, and those games typically include it)
-* Install Microsoft GDI+ redistributable
+* Install https://archive.org/details/WING10[Microsoft WinG API 1.0] (needed by just a few games, and those games typically include it)
+* Install Microsoft GDI+ re-distributable
 * Install Adobe Acrobat Reader 6.0
 * Install/Update to Adobe Flash Player 9.0.47.0
+* Install link:https://archive.org/details/winsteng[Adobe PostScript driver 4.2.6]
 * Install Apple QuickTime 6.5.2
 
 == Mounting CD or Diskette images
 DOSBox-X supports mounting CD and diskette (floppy) images, and making those available to an OS booted in DOSBox-X.
-But only if the image files are specified before starting real DOS or Windows 9x.
-The option to load image files from the menu bar becomes unavailable the moment you boot DOS or Win9x in DOSBox-X.
 
-This is a known limitation that hopefully will be resolved in the near future.
+To do so, an empty diskette or CD drive needs to be attached before booting a guest OS such as Windows ME, or diskette or CD images need to be attached (which will automatically cause an appropriate drive type to be emulated).
 
-For now, you can work around it, by specifying multiple image files with the IMGMOUNT command as such:
+- Disks can be changed after booting a guest OS from the drop-down menus under "DOS" -> "Change current floppy image..."
+- CDs can be changed after booting a guest OS from the drop-down menus under "DOS" -> "Change current CD image..."
+
+For example, to specifying multiple image files with the IMGMOUNT command:
 
 [source, console]
 ....
 IMGMOUNT A disk1.img disk2.img disk3.img
 IMGMOUNT D cd1.iso cd2.iso cd3.iso
 ....
-You can then swap between disk images with the swap option from the menu.
+You can then swap between disk images with the "DOS" -> "Swap floppy drive" or "Swap CD drive" option from the drop-down menus, or using the hot-key.
 
 == Enabling networking
 To enable networking, you first need to enable NE2000 adapter emulation in your ``winme.conf`` config file and select an appropriate back-end for the NE2000 emulation.
 
 === Enabling NE2000 in your DOSBox-X config file
 
-Starting with DOSBox-X 0.83.12 there are two different back-ends to the NE2000 adapter emulation.
+There are two different back-ends to the NE2000 adapter emulation.
 The default is ``backend=auto``, which implies ``backend=slirp`` if SLIRP support is available, otherwise ``backend=pcap`` is implied if PCAP support is available.
 
 ==== backend=pcap
@@ -554,7 +557,9 @@ captures=capture
 parallel1=file timeout=2000
 ....
 
-Next in Windows ME, select any PostScript printer such as the "QMS ColorScript 100 Model 30", during printer setup connected to LPT1.
+You can either use the PostScript driver bundled with Windows ME, or alternatively install the newer Adobe PostScript 4.2.6 driver.
+
+If using the bundled driver, select any PostScript printer such as the "QMS ColorScript 100 Model 30", during printer setup connected to LPT1.
 
 When you print, a .prt file in your ``captures=`` directory will be created, which despite the extension, is actually a PostScript file.
 
@@ -602,12 +607,15 @@ voodoo_card=false
 ....
 
 === Glide pass-through
+Glide pass-through is an optional DOSBox-X feature, and not required to use a 3dfx Voodoo game with Windows ME.
+It can provide better performance, but can also be rather tricky to get working properly. As such it is not recommended for most users.
 
-DOSBox-X supports glide pass-through with Windows ME.
-There are however a few points you need to be aware of.
+If you decide to try this method, first ensure the game works without glide pass-through using the standard 3dfx Voodoo emulation.
+
+There are a few points you need to be aware of.
 
 * The DOSBox-X and glide-wrapper installed on the host need to be the same architecture.
-So, if you're using a 64bit DOSBox-X, you need to use a 64-bit glide-wrapper.
+So, if you're using a 64bit DOSBox-X, you need to use a matching 64-bit glide-wrapper.
 * The Linux SDL2 DOSBox-X does not work with OpenGlide, this is a limitation of OpenGlide (see OpenGlide issue link:https://github.com/voyageur/openglide/issues/20[#20]).
 The work-around is to use the SDL1 DOSBox-X instead.
 
@@ -619,7 +627,7 @@ You need to set the following DOSBox-X config option:
 glide=true
 ....
 
-You will also need a specially patched link:https://www.vogons.org/download/file.php?id=102360[GLIDE2X.DLL] which you can place in either the ``C:\Windows\System`` directory of Windows ME, or in the game directory.
+You will also need a specially patched link:https://www.vogons.org/download/file.php?id=102360[GLIDE2X.DLL] file which you can place in either the ``C:\Windows\System`` directory of Windows ME, or in the game directory.
 But be aware that some games come with their own GLIDE2X.DLL, which typically gets installed in the game directory.
 If so, you will have to remove this DLL file for glide pass-through to work.
 
@@ -663,10 +671,12 @@ If the total space of files + 250MiB does not exceed 2GiB, it will convert it in
 Alternatively, you can also make the emulated FAT drive read-only by using the `-convertfatro` option with the `boot` command. Or by setting `convert fat free space=0` option in the DOSBox-X config file.
 
 == Known limitations
-- If you intend at any point to use a Floppy or CD during your usage of Windows ME, you must attach a floppy and/or CD image **before** starting Windows ME.
-You can load a different CD or Floppy image, once you booted Windows ME, but if a floppy or CD is not present when starting Windows ME the drive is simply missing, and you cannot add it without rebooting the guest OS.
+- If you intend at any point to use a Floppy or CD during your usage of Windows ME, you must attach either a floppy and/or CD image **before** starting Windows ME, or an empty floppy or CD-ROM drive.
+If a floppy or CD drive is not present when starting Windows ME the drive is simply missing, and you cannot add it without rebooting the guest OS.
 
 - When mounting a CD-ROM image using `imgmount`, before booting Windows ME, you may have to specify the IDE device to attach it to for it to work properly in Windows ME. e.g. `imgmount d game_cd.iso -ide 2m` to make the CD-ROM drive appear as the master device on the secondary IDE controller.
+
+- If animated mouse cursors don't work, the most likely cause is that for some reason it does not work if the HDD is in "compatibility mode". https://kb.iu.edu/d/adkl
 
 == Outstanding issues
 * "System Properties" -> "Performance" complains about
